@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:15
+    container_name: note-reminders-db
     environment:
       POSTGRES_DB: note_reminders
       POSTGRES_USER: note_reminders
@@ -12,6 +13,7 @@ services:
 
   backend:
     build: ./backend
+    container_name: note-reminders-backend
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/note_reminders
       SPRING_DATASOURCE_USERNAME: note_reminders
@@ -22,6 +24,7 @@ services:
       - db
 
   frontend:
+    container_name: note-reminders-frontend
     build: ./frontend
     ports:
       - "4200:80"

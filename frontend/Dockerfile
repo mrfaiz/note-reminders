@@ -19,10 +19,12 @@ RUN npm run build
 FROM nginx:alpine
 
 # Copy built app to nginx
-COPY --from=build /app/dist/* /usr/share/nginx/html/
+COPY --from=build /app/dist/note-reminders-frontend/browser/* /usr/share/nginx/html/
 
-# Copy custom nginx configuration (optional)
-# COPY nginx.conf /etc/nginx/nginx.conf
+# Add nginx configuration for Angular routing
+RUN rm /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/
+
 
 # Expose port
 EXPOSE 80
